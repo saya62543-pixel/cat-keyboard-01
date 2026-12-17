@@ -19,7 +19,10 @@ def main():
     else:
         dest = os.path.join(here, "entry.png")
     # The gate takes at most 1 MiB; the shipped picture is ~310 KB.
-    assert os.path.getsize(source) <= 1024 * 1024
+    size = os.path.getsize(source)
+    if size > 1024 * 1024:
+        raise ValueError(f"entry picture is {size} bytes, over the 1 MiB gate")
+    os.makedirs(os.path.dirname(dest) or ".", exist_ok=True)
     shutil.copyfile(source, dest)
 
 
